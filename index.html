@@ -1,0 +1,222 @@
+teste
+linha2<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgendaBot · Briefing do seu app de agendamento</title>
+<meta property="og:title" content="AgendaBot · Vamos montar o seu app de agendamento">
+<meta property="og:description" content="Preencha em 10 minutos e as respostas chegam prontas no meu WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agendabotbr.github.io/">
+<meta name="claude:search" content="Formulário de briefing para criar um app de agendamento para negócios com horário marcado. O cliente informa dados do negócio, horários, serviços, pagamento e visual, e no final as respostas são enviadas prontas pelo WhatsApp. Visual claro com verde, parecido com o WhatsApp.">
+<style>
+:root{color-scheme:light;--bg:#F7F8FA;--ink:#111B21;--mute:#667781;--line:#D1D7DB;--gd:#1DAA61;--gt:#0F7A3E;--tint:#D9FDD3;--red:#C0392B;--sys:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sys);overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#0B141A;color:#E9EDEF;padding:32px 0 26px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header h1{margin:6px 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.1}
+header p{margin:0;color:#AEBAC1;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:#25D366;text-transform:uppercase}
+.steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#AEBAC1}
+.steps b{color:#25D366}
+</style>
+<header><div class="wrap"><span class="tag">AgendaBot · Briefing</span><h1>Vamos montar o seu app de agendamento</h1><p>Preencha com calma, leva uns 10 minutos. No final, é só tocar em <b style="color:#fff">Enviar pelo WhatsApp</b> e as respostas chegam prontas pra mim.</p>
+<div class="steps"><span><b>1</b> Preencha</span><span><b>2</b> Envie pelo WhatsApp</span><span><b>3</b> Mande fotos e logo</span><span><b>4</b> Receba o app em ~7 dias</span></div></div></header>
+
+<style>
+main{padding:20px 0 48px}
+fieldset{border:1px solid #E9EDEF;background:#fff;border-radius:14px;padding:18px 18px 8px;margin:0 0 16px;box-shadow:0 1px 2px rgba(11,20,26,.06)}
+legend{font-weight:700;font-size:18px;padding:0 6px;color:var(--ink)}
+legend small{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 14px}
+label .opt{font-weight:400;color:var(--mute);font-size:13px}
+input[type=text],input[type=tel],input[type=time],input[type=number],select,textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:400}
+textarea{resize:vertical;min-height:84px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #25D366;outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chk label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:42px;background:#fff}
+.chk label:has(input:checked){background:var(--tint);border-color:#A7E8B5;color:#0A3D2E}
+.chk input{width:18px;height:18px;accent-color:var(--gd);margin:0}
+.q{font-weight:600;font-size:15px;margin:0 0 2px}
+.help{font-size:13px;color:var(--mute);margin:0 0 6px}
+.svc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:end;margin-bottom:10px}
+.svc label{margin:0;font-size:13px}
+.svc input{margin-top:4px}
+@media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.svc .sn{grid-column:1/-1}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--gd);border-color:var(--gd);color:#fff}
+.btn.pri:hover{background:#179552}
+.x{width:44px;height:44px;padding:0;border-radius:50%;color:var(--red)}
+.err{border-color:var(--red)!important;background:#FFF6F5!important}
+.errmsg{color:var(--red);font-size:14px;font-weight:600;margin:0 0 12px}
+.hide{display:none}
+.cor{display:flex;align-items:center;gap:10px;margin-top:6px}
+.cor input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;padding:2px;background:#fff}
+.done{background:#fff;border:2px solid var(--gd);border-radius:16px;padding:20px;margin-top:8px}
+.done h2{margin:0 0 6px;font-size:22px}
+.done .col{display:grid;gap:8px;margin-top:14px}
+.done .col .btn{width:100%}
+pre{white-space:pre-wrap;background:#F7F8FA;border:1px solid #E9EDEF;border-radius:10px;padding:12px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;max-height:260px;overflow:auto}
+.wa{width:18px;height:18px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 20px 32px}
+</style>
+<main class="wrap">
+<form id="f" novalidate>
+
+<fieldset><legend>1. Seus dados</legend>
+<div class="row">
+<label>Seu nome<input type="text" name="resp" required autocomplete="name"></label>
+<label>Seu WhatsApp com DDD<input type="tel" name="respw" required inputmode="tel" placeholder="(00) 9 0000-0000"></label>
+</div>
+</fieldset>
+
+<fieldset><legend>2. O seu negócio</legend>
+<label>Nome do negócio, do jeito que vai aparecer no app<input type="text" name="nome" required placeholder="Ex.: Barbearia do João"></label>
+<label>Tipo de negócio<select name="tipo" required><option value="">Escolha…</option><option>Barbearia</option><option>Salão de beleza</option><option>Manicure e pedicure</option><option>Estética</option><option>Sobrancelha e cílios</option><option>Estúdio de tatuagem</option><option>Personal trainer ou academia</option><option>Consultório ou clínica</option><option>Pet shop e banho e tosa</option><option>Outro</option></select></label>
+<label class="hide" id="tipoOutroL">Qual?<input type="text" name="tipoOutro"></label>
+<label>Endereço completo<input type="text" name="end" required placeholder="Rua, número, bairro"></label>
+<div class="row">
+<label>Cidade e estado<input type="text" name="cid" required placeholder="Ex.: Três Corações/MG"></label>
+<label>WhatsApp que recebe os clientes<input type="tel" name="wa" required inputmode="tel" placeholder="(00) 9 0000-0000"></label>
+</div>
+<label>Instagram <span class="opt">(opcional)</span><input type="text" name="insta" placeholder="@seunegocio"></label>
+</fieldset>
+
+<fieldset><legend>3. Dias e horários<small>Como funciona a sua agenda</small></legend>
+<p class="q">Dias em que você atende</p>
+<div class="chk" id="dias">
+<label><input type="checkbox" name="dia" value="Seg">Seg</label><label><input type="checkbox" name="dia" value="Ter" checked>Ter</label><label><input type="checkbox" name="dia" value="Qua" checked>Qua</label><label><input type="checkbox" name="dia" value="Qui" checked>Qui</label><label><input type="checkbox" name="dia" value="Sex" checked>Sex</label><label><input type="checkbox" name="dia" value="Sáb" checked>Sáb</label><label><input type="checkbox" name="dia" value="Dom">Dom</label>
+</div>
+<div class="row">
+<label>Abre às<input type="time" name="abre" required value="08:00"></label>
+<label>Fecha às<input type="time" name="fecha" required value="19:00"></label>
+</div>
+<p class="q">Fecha para almoço?</p>
+<div class="chk"><label><input type="radio" name="almoco" value="Não" checked>Não</label><label><input type="radio" name="almoco" value="Sim">Sim</label></div>
+<div class="row hide" id="almocoH">
+<label>Almoço de<input type="time" name="almIni" value="12:00"></label>
+<label>até<input type="time" name="almFim" value="13:00"></label>
+</div>
+<div class="row">
+<label>De quanto em quanto tempo são os horários?<select name="intervalo"><option>15 minutos</option><option>20 minutos</option><option selected>30 minutos</option><option>40 minutos</option><option>45 minutos</option><option>1 hora</option></select></label>
+<label>Até quantos dias à frente o cliente pode marcar?<select name="antec"><option>Só hoje e amanhã</option><option selected>Até 7 dias</option><option>Até 15 dias</option><option>Até 30 dias</option></select></label>
+</div>
+<label>Quem atende? <span class="opt">(nome de cada profissional; se for só você, coloque seu nome)</span><input type="text" name="prof" required placeholder="Ex.: João, Pedro"></label>
+</fieldset>
+
+<fieldset><legend>4. Serviços e preços<small>O cliente não vê os preços na hora de marcar; eles servem pro seu resumo do dia</small></legend>
+<div id="svcs"></div>
+<button type="button" class="btn" id="addSvc">+ Adicionar serviço</button>
+<p style="margin:14px 0 6px"></p>
+</fieldset>
+
+<fieldset><legend>5. Pagamento</legend>
+<p class="q">Quando o cliente paga?</p>
+<div class="chk"><label><input type="radio" name="quando" value="Depois do atendimento" checked>Depois do atendimento</label><label><input type="radio" name="quando" value="Antes, pra garantir o horário">Antes, pra garantir o horário</label></div>
+<p class="q">Aceita Pix?</p>
+<div class="chk"><label><input type="radio" name="pix" value="Sim" checked>Sim</label><label><input type="radio" name="pix" value="Não">Não</label></div>
+<div id="pixB">
+<div class="row">
+<label>Tipo da chave<select name="pixTipo"><option>CPF</option><option>CNPJ</option><option>Celular</option><option>E-mail</option><option>Chave aleatória</option></select></label>
+<label>Chave Pix<input type="text" name="pixChave" placeholder="A chave que o cliente vai usar"></label>
+</div>
+<div class="row">
+<label>Nome de quem recebe<input type="text" name="pixNome" placeholder="Como aparece no banco"></label>
+<label>Banco<input type="text" name="pixBanco" placeholder="Ex.: Nubank, Santander"></label>
+</div>
+</div>
+<p class="q">Outras formas de pagamento</p>
+<div class="chk"><label><input type="checkbox" name="pag" value="Dinheiro" checked>Dinheiro</label><label><input type="checkbox" name="pag" value="Cartão de débito">Débito</label><label><input type="checkbox" name="pag" value="Cartão de crédito">Crédito</label></div>
+</fieldset>
+
+<fieldset><legend>6. Visual do app</legend>
+<p class="q">Estilo</p>
+<div class="chk"><label><input type="radio" name="estilo" value="Claro e simples, parecido com o WhatsApp" checked>Claro, tipo WhatsApp</label><label><input type="radio" name="estilo" value="Escuro e elegante">Escuro e elegante</label><label><input type="radio" name="estilo" value="Clássico, de barbearia antiga">Clássico</label></div>
+<p class="q">Cores do seu negócio</p>
+<div class="cor"><input type="color" name="cor1" value="#1DAA61" aria-label="Cor principal"><input type="color" name="cor2" value="#111B21" aria-label="Segunda cor"><label style="margin:0;font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" name="corLivre" value="sim" style="width:18px;height:18px;accent-color:var(--gd)">Não sei, escolha por mim</label></div>
+<p class="q" style="margin-top:14px">Tem logo?</p>
+<div class="chk"><label><input type="radio" name="logo" value="Sim, vou mandar pelo WhatsApp">Sim, vou mandar</label><label><input type="radio" name="logo" value="Não tenho" checked>Não tenho</label></div>
+<label>Uma frase ou versículo pra aparecer no app <span class="opt">(opcional)</span><input type="text" name="frase" placeholder="Ex.: Até aqui nos ajudou o Senhor. 1 Samuel 7:12"></label>
+</fieldset>
+
+<fieldset><legend>7. Plano e pedidos extras</legend>
+<p class="help" style="font-size:14px;color:var(--ink)"><b>App completo: R$ 497</b>, valor único (50% pra começar e 50% na entrega). Inclui agendamento, painel no seu celular, lembretes no WhatsApp, encaixe e fila de espera, clientes fiéis, resumo do dia, Pix e cartaz com QR Code. Mudanças grátis na primeira semana e correção de erro por 30 dias.</p>
+<p class="q">Quer o Plano Cuidado depois da entrega?</p>
+<p class="help">R$ 47 por mês: verificação semanal do app, 2 mudanças por mês (preço, horário, foto, texto) e cópia de segurança mensal. Sem o plano, cada mudança custa R$ 30.</p>
+<div class="chk"><label><input type="radio" name="cuidado" value="Sim">Sim, quero</label><label><input type="radio" name="cuidado" value="Não, por enquanto">Não, por enquanto</label><label><input type="radio" name="cuidado" value="Quero saber mais" checked>Quero saber mais</label></div>
+<label>Algo mais que você gostaria? <span class="opt">(opcional)</span><textarea name="obs" placeholder="Ex.: quero que o cliente escolha o profissional; tenho promoção às terças…"></textarea></label>
+</fieldset>
+
+<fieldset><legend>8. Autorização</legend>
+<div class="chk"><label style="border-radius:12px"><input type="checkbox" name="lgpd" value="sim" required>Autorizo o uso destas informações para criar o app do meu negócio.</label></div>
+</fieldset>
+
+<p class="errmsg hide" id="errmsg" role="alert">Faltou preencher alguns campos, marcados em vermelho.</p>
+<button type="submit" class="btn pri" style="width:100%;font-size:18px;min-height:54px">Revisar e enviar</button>
+</form>
+
+<section class="done hide" id="done" aria-live="polite">
+<h2>Tudo certo! Falta só enviar</h2>
+<p style="margin:0">Toque no botão verde: o WhatsApp abre com suas respostas prontas. Depois, mande na mesma conversa a logo (se tiver) e de 3 a 6 fotos do seu espaço e dos seus trabalhos.</p>
+<div class="col">
+<a class="btn pri" id="sendWa" href="#"><svg class="wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</a>
+<button type="button" class="btn" id="copy">Copiar as respostas</button>
+<button type="button" class="btn" id="edit">Voltar e corrigir</button>
+</div>
+<p class="help" style="margin-top:14px">O que vai ser enviado:</p>
+<pre id="out"></pre>
+</section>
+</main>
+<footer><b>AgendaBot</b> · apps de agendamento pelo WhatsApp<br>Suas respostas ficam salvas neste celular enquanto você preenche.</footer>
+
+<script>
+{
+const DEST='5532991434090',KEY='briefing-v1';
+const f=document.getElementById('f'),$=id=>document.getElementById(id);
+const svcRow=(n='',p='',d='')=>{const r=document.createElement('div');r.className='svc';r.innerHTML='<label class="sn">Serviço<input type="text" name="sn" placeholder="Ex.: Corte"></label><label>Preço (R$)<input type="text" name="sp" inputmode="decimal" placeholder="35"></label><label>Duração<select name="sd"><option>15 min</option><option>20 min</option><option selected>30 min</option><option>40 min</option><option>45 min</option><option>1 hora</option><option>1h30</option><option>2 horas</option></select></label><button type="button" class="btn x" aria-label="Remover serviço">✕</button>';r.querySelector('[name=sn]').value=n;r.querySelector('[name=sp]').value=p;if(d)r.querySelector('[name=sd]').value=d;r.querySelector('.x').onclick=()=>{if($('svcs').children.length>1){r.remove();save()}};$('svcs').appendChild(r);return r};
+$('addSvc').onclick=()=>{svcRow().querySelector('input').focus()};
+const toggle=()=>{$('tipoOutroL').classList.toggle('hide',f.tipo.value!=='Outro');$('almocoH').classList.toggle('hide',f.almoco.value!=='Sim');$('pixB').classList.toggle('hide',f.pix.value!=='Sim')};
+const vals=()=>{const o={};for(const el of f.elements){if(!el.name||['sn','sp','sd'].includes(el.name))continue;if(el.type==='checkbox'){(o[el.name]=o[el.name]||[]);if(el.checked)o[el.name].push(el.value)}else if(el.type==='radio'){if(el.checked)o[el.name]=el.value}else o[el.name]=el.value.trim()}o.svcs=[...$('svcs').children].map(r=>({n:r.querySelector('[name=sn]').value.trim(),p:r.querySelector('[name=sp]').value.trim(),d:r.querySelector('[name=sd]').value}));return o};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(vals()))}catch(e){}};
+const load=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!o){svcRow();svcRow();return}for(const el of f.elements){if(!el.name||!(el.name in o))continue;const v=o[el.name];if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.includes(el.value);else if(el.type==='radio')el.checked=v===el.value;else if(typeof v==='string')el.value=v}(o.svcs&&o.svcs.length?o.svcs:[{}]).forEach(s=>svcRow(s.n,s.p,s.d))};
+load();toggle();
+f.addEventListener('input',()=>{toggle();save()});f.addEventListener('change',()=>{toggle();save()});
+const digits=s=>(s||'').replace(/\D/g,'');
+const build=o=>{const L=[];const add=(k,v)=>{if(v)L.push(`${k}: ${v}`)};
+L.push('*AGENDABOT — BRIEFING DO APP*','');
+L.push('*1. Responsável*');add('Nome',o.resp);add('WhatsApp',o.respw);L.push('');
+L.push('*2. Negócio*');add('Nome',o.nome);add('Tipo',o.tipo==='Outro'?`Outro (${o.tipoOutro||'não informado'})`:o.tipo);add('Endereço',o.end);add('Cidade',o.cid);add('WhatsApp dos clientes',o.wa);add('Instagram',o.insta);L.push('');
+L.push('*3. Dias e horários*');add('Dias',(o.dia||[]).join(', '));add('Horário',`${o.abre} às ${o.fecha}`);add('Almoço',o.almoco==='Sim'?`${o.almIni} às ${o.almFim}`:'Não fecha');add('Intervalo entre horários',o.intervalo);add('Agendamento com antecedência',o.antec);add('Profissionais',o.prof);L.push('');
+L.push('*4. Serviços*');o.svcs.filter(s=>s.n).forEach(s=>L.push(`• ${s.n} — ${s.p?'R$ '+s.p:'preço a definir'} — ${s.d}`));L.push('');
+L.push('*5. Pagamento*');add('Quando paga',o.quando);if(o.pix==='Sim'){add('Pix',`${o.pixTipo} ${o.pixChave||'(chave não informada)'}`);add('Recebedor',o.pixNome);add('Banco',o.pixBanco)}else add('Pix','Não aceita');add('Outras formas',(o.pag||[]).join(', '));L.push('');
+L.push('*6. Visual*');add('Estilo',o.estilo);add('Cores',(o.corLivre||[]).length?'Escolha por mim':`${o.cor1} e ${o.cor2}`);add('Logo',o.logo);add('Frase do app',o.frase);L.push('');
+L.push('*7. Plano*');add('App','Completo — R$ 497');add('Plano Cuidado (R$ 47/mês)',o.cuidado);add('Observações',o.obs);L.push('');
+L.push('Autorizo o uso destas informações para criar o app do meu negócio.');
+return L.join('\n')};
+f.addEventListener('submit',e=>{e.preventDefault();const o=vals();let bad=[];
+f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));
+for(const n of ['resp','respw','nome','tipo','end','cid','wa','abre','fecha','prof']){const el=f.elements[n];const v=el.value.trim();if(!v||((n==='respw'||n==='wa')&&digits(v).length<10))bad.push(el)}
+if(o.tipo==='Outro'&&!o.tipoOutro)bad.push(f.tipoOutro);
+if(!(o.dia||[]).length)bad.push($('dias'));
+const s1=$('svcs').querySelector('[name=sn]');if(!o.svcs.some(s=>s.n))bad.push(s1);
+if(o.pix==='Sim'&&!o.pixChave)bad.push(f.pixChave);
+if(!(o.lgpd||[]).length)bad.push(f.lgpd.closest('label'));
+if(bad.length){bad.forEach(x=>x.classList.add('err'));$('errmsg').classList.remove('hide');bad[0].scrollIntoView({behavior:'smooth',block:'center'});return}
+$('errmsg').classList.add('hide');const txt=build(o);$('out').textContent=txt;$('sendWa').href='https://wa.me/'+DEST+'?text='+encodeURIComponent(txt);
+f.classList.add('hide');$('done').classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'})});
+$('edit').onclick=()=>{$('done').classList.add('hide');f.classList.remove('hide')};
+$('copy').onclick=()=>{const t=$('out').textContent;const ok=()=>{$('copy').textContent='Copiado!';setTimeout(()=>$('copy').textContent='Copiar as respostas',2000)};try{navigator.clipboard.writeText(t).then(ok,()=>{})}catch(e){}};
+}
+</script>
+</body>
+</html>
