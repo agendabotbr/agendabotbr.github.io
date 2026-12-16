@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstração: App do Colégio Conquista</title>
+<meta name="claude:search" content="Demonstração clicável de um aplicativo escolar para o Colégio Conquista. Dá para entrar como família, professor ou direção e testar avisos gerais, por turma e individuais, confirmação de leitura, autorizações, atividades, mensagens para a escola, contatos, resumos bimestrais e reuniões com pauta. Tela de celular em magenta com dados de exemplo.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--m:#8A004E;--m2:#B32755;--soft:#FBF1F6;--ink:#22101A;--mute:#6B5563;--line:#EFDCE6;--ok:#15803D;--tur:#C2410C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(160deg,#8A004E,#B32755);color:var(--ink);font:15px/1.45 "Nunito Sans",system-ui,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;max-width:1100px;margin:0 auto;padding:32px 20px;align-items:center;min-height:100vh}
+.side{color:#fff}
+.side .lg{background:#fff;border-radius:16px;padding:8px 12px;display:inline-flex}.side .lg img{height:52px}
+.side h1{font:800 42px/1.05 "Baloo 2",sans-serif;margin:22px 0 10px}
+.side p{color:#FBE3EE;font-size:17px;max-width:460px}
+.roles{display:grid;gap:10px;margin-top:22px;max-width:420px}
+.roles button{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);color:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;min-height:44px}
+.roles button.on{background:#fff;color:var(--m);border-color:#fff}
+.roles b{display:block;font-size:16px}.roles small{opacity:.85}
+.side .tip{font-size:14px;color:#F3D3E2;margin-top:18px}
+.phone{width:400px;height:800px;background:#120810;border-radius:52px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.scr{position:relative;width:100%;height:100%;background:#F6F2F5;border-radius:40px;overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:900px){.stage{display:block;padding:0}.side{display:none}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0}}
+</style>
+<div class="stage">
+ <div class="side">
+  <span class="lg"><img src="https://www.colegioconquistatc.com.br/wp-content/uploads/sites/5334/2026/03/logo-600x600.png" alt="Colégio Conquista"></span>
+  <h1>Experimente o app</h1>
+  <p>Escolha quem você quer ser e clique à vontade. O que o professor ou a direção enviar aparece na hora para a família.</p>
+  <div class="roles" id="roles"></div>
+  <p class="tip">Teste rápido: entre como Professora e envie o recado; troque para Família e veja ele chegar; mande uma mensagem em Mais → Falar com a escola; troque para Direção e resolva em Demandas.<br><br>Dados de exemplo. Nada é enviado de verdade.</p>
+ </div>
+ <div class="phone"><div class="scr"><div id="app" style="display:flex;flex-direction:column;height:100%"></div><div id="tst"></div></div></div>
+</div>
+
+<style>
+.hd{background:linear-gradient(135deg,var(--m),var(--m2));color:#fff;padding:14px 16px 12px;flex:none}
+.hd.prof{background:linear-gradient(135deg,#A3104F,#C2185B)}.hd.dir{background:linear-gradient(135deg,#5C0034,#8A004E)}
+.r1{display:flex;align-items:center;gap:10px}
+.lgw{background:#fff;border-radius:10px;padding:3px 6px;display:flex}.lgw img{height:24px}
+.r1 b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r1>div{overflow:hidden}.r1 small{font-size:12px;opacity:.85;white-space:nowrap}
+.sw{white-space:nowrap;flex:none;margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.who{margin-top:10px;display:flex;gap:8px;overflow-x:auto}
+.who button{flex:none;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:2px solid transparent;color:#fff;border-radius:12px;padding:6px 10px;cursor:pointer}
+.who button.on{border-color:#fff;background:rgba(255,255,255,.24)}
+.av{width:26px;height:26px;border-radius:50%;background:#FCE4EF;color:var(--m);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.who small{display:block;font-size:11px;opacity:.85;text-align:left}
+.body{flex:1;overflow-y:auto;padding:12px 12px 90px}
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav button{background:none;border:0;color:var(--mute);font-size:11px;font-weight:700;display:grid;justify-items:center;gap:2px;padding:4px 0;cursor:pointer;min-height:44px;position:relative}
+.nav button.on{color:var(--m)}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav .bd{position:absolute;top:0;left:calc(50% + 6px);background:var(--m2);color:#fff;border-radius:999px;font-size:10px;padding:0 5px;min-width:16px}
+.day{font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.05em;text-transform:uppercase;margin:10px 4px 6px}
+.card{background:#fff;border-radius:16px;padding:12px 13px;margin-bottom:10px;box-shadow:0 1px 3px rgba(34,16,26,.08)}
+.card h4{margin:6px 0 3px;font-size:15px}.card p{margin:0;color:#4A3542;font-size:13.5px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:3px 7px}
+.t-g{background:#F6E3EE;color:var(--m)}.t-t{background:#FFEDD5;color:var(--tur)}.t-i{background:#DCFCE7;color:var(--ok)}.t-n{background:#E0E7FF;color:#3730A3}
+.meta{font-size:11.5px;color:var(--mute);margin-top:6px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.b{flex:1;min-width:90px;text-align:center;border-radius:10px;padding:9px 6px;font-size:13px;font-weight:700;border:1.5px solid #D9C6D0;color:#3A2431;background:#fff;cursor:pointer;min-height:40px}
+.b.p{background:var(--m);border-color:var(--m);color:#fff}.b.ok{background:#DCFCE7;border-color:#86EFAC;color:#166534}.b.wa{background:#25D366;border-color:#25D366;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.f label{display:block;font-size:12px;font-weight:800;color:var(--mute);margin:10px 2px 5px}
+.f input,.f textarea,.f select{width:100%;border:1.5px solid #D9C6D0;border-radius:10px;padding:9px 10px;font-size:16px;background:#fff}
+.f textarea{min-height:80px;resize:vertical}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1.5px solid #D9C6D0;background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer}.chip.on{background:#FCE4EF;border-color:var(--m2);color:var(--m2)}
+.vid{position:relative;height:150px;border-radius:12px;margin-top:8px;background:linear-gradient(135deg,var(--m),var(--m2));overflow:hidden;cursor:pointer}
+.vid .bd2{position:absolute;inset:14px 14px 30px;border-radius:8px;background:#14532D;color:#fff;padding:10px 12px;font-weight:800}
+.vid .bd2 span{display:block;font:26px Georgia,serif;margin-top:4px}
+.vid .pl{position:absolute;left:50%;top:42%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.vid .pl::after{content:"";border-left:15px solid var(--m);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vid .bar{position:absolute;left:12px;right:12px;bottom:11px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}.vid .bar i{display:block;height:100%;background:#F48FB1;border-radius:2px;transition:width .3s}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:12px}
+.cal i{font-style:normal;padding:7px 0;border-radius:8px;background:#fff}.cal i.h{background:none;color:var(--mute);font-weight:800;font-size:10.5px}.cal i.e{background:var(--m);color:#fff;font-weight:800}.cal i.e2{background:#F8BBD0;color:var(--m);font-weight:800}.cal i.x{background:#FEE2E2;color:#B91C1C;font-weight:700}.cal i.o{background:none}
+.ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--m2)}
+.row{display:flex;gap:12px;align-items:center}
+.lst div{display:flex;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid #F3E7ED;font-size:13.5px}.lst div:last-child{border:0}
+.y{color:var(--ok);font-weight:800}.n{color:#A8909D}
+.msg{max-width:82%;border-radius:14px;padding:8px 11px;margin:6px 0;font-size:13.5px}
+.msg.me{margin-left:auto;background:#FCE4EF}.msg.th{background:#fff}
+.msg small{display:block;font-size:10.5px;color:var(--mute);margin-top:2px}
+.toast{position:absolute;left:12px;right:12px;top:12px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;z-index:20;animation:tin .35s ease}
+.toast img{height:26px;flex:none}.toast b{font-size:12.5px;display:block}.toast p{margin:0;font-size:12.5px;color:#4A3542}
+@keyframes tin{from{transform:translateY(-120%)}to{transform:none}}
+.sheet{position:absolute;inset:0;background:rgba(18,8,16,.45);display:flex;align-items:flex-end;z-index:15}
+.sheet>div{background:#F6F2F5;width:100%;max-height:88%;overflow-y:auto;border-radius:22px 22px 0 0;padding:16px 14px 24px}
+.sheet h3{margin:0 0 6px;font:800 22px "Baloo 2",sans-serif;color:var(--m)}
+.back{background:none;border:0;color:var(--m);font-weight:800;padding:4px 0 8px;cursor:pointer}
+.sec{font:800 20px "Baloo 2",sans-serif;color:var(--m);margin:6px 4px 4px}
+.tile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile button{background:#fff;border:0;border-radius:16px;padding:14px 12px;text-align:left;box-shadow:0 1px 3px rgba(34,16,26,.08);cursor:pointer;min-height:84px}
+.tile b{display:block;font-size:14.5px;color:var(--m)}.tile small{color:var(--mute);font-size:12px}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.grade td,.grade th{padding:6px 4px;font-size:12.5px;text-align:left;border-bottom:1px solid #F3E7ED}.grade{width:100%;border-collapse:collapse}
+</style>
+
+<script>
+{
+const LOGO='<img src="https://www.colegioconquistatc.com.br/wp-content/uploads/sites/5334/2026/03/logo-600x600.png" alt="">';
+const today=new Date(),dd=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+const fd=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
+const kids=[{id:'ana',n:'Ana Luiza',t:'3º ano A',resp:'Carla Souza',tel:'(35) 99999-1111',busca:'Carla (mãe), Roberto (pai)'},{id:'pedro',n:'Pedro Henrique',t:'1º ano B',resp:'Carla Souza',tel:'(35) 99999-1111',busca:'Carla (mãe), Roberto (pai)'}];
+const turma3A=['Ana Luiza','Bernardo','Caio','Davi','Eduarda','Felipe','Gabriela','Heitor'];
+const contatos=[['Ana Luiza','3º ano A','Carla Souza','(35) 99999-1111'],['Bernardo','3º ano A','Mariana Lima','(35) 98888-2222'],['Caio','3º ano A','Paulo Reis','(35) 97777-3333'],['Pedro Henrique','1º ano B','Carla Souza','(35) 99999-1111'],['Sofia','1º ano B','Renata Alves','(35) 96666-4444']];
+let S={role:'fam',kid:'ana',tab:'rec',sheet:'ajuda',toast:null,vid:0,
+ avisos:[
+  {id:1,tipo:'g',de:'Direção',t:'Reunião de pais – sexta, 19h',x:'Apresentação do planejamento de 2027 no auditório. Contamos com a sua presença!',d:0,lido:false,aut:null,pede:'li',para:'all',lidos:18},
+  {id:2,tipo:'i',de:'Prof. Marina',t:'Bilhete da professora',x:'Amanhã trazer tinta guache e um avental para a aula de artes.',d:0,lido:false,pede:'li',para:'ana',lidos:0},
+  {id:3,tipo:'t',de:'Prof. Marina',t:'Passeio ao Parque das Águas',x:'Dia 18, saída às 8h e retorno às 11h30. Você autoriza a participação?',d:-1,lido:false,aut:null,pede:'aut',para:'3º ano A',lidos:14,auts:11},
+  {id:4,tipo:'t',de:'Prof. Júlia',t:'Dia do brinquedo',x:'Sexta-feira cada aluno pode trazer um brinquedo de casa.',d:-1,lido:false,pede:'li',para:'1º ano B',lidos:9},
+  {id:5,tipo:'g',de:'Secretaria',t:'Cardápio da semana',x:'Segunda: arroz, feijão e frango · Terça: macarrão com carne moída · Quarta: sopa de legumes.',d:-2,lido:true,pede:'li',para:'all',lidos:41}],
+ ativ:[{id:1,t:'Frações: dividindo a pizza',m:'Matemática · Prof. Marina',v:1,ent:dd(2),feito:false,para:'3º ano A'},{id:2,t:'Leitura: livro, página 32',m:'Português · Prof. Marina',v:0,ent:dd(3),feito:false,para:'3º ano A',x:'Ler a história e desenhar a parte de que mais gostou.'},{id:3,t:'Pintura com as mãos',m:'Artes · Prof. Júlia',v:0,ent:dd(1),feito:false,para:'1º ano B',x:'Trazer uma camiseta velha.'}],
+ conv:[{id:1,com:'Coordenação',as:'Saída antecipada',kid:'ana',pai:'Carla Souza',al:'Ana Luiza',tu:'3º ano A',st:'and',resp:'Coord. Patrícia',msgs:[{me:1,x:'Bom dia! A Ana vai sair mais cedo na quinta, às 10h, para consulta.',h:'ontem 08:12'},{me:0,x:'Bom dia, Carla! Anotado, vamos avisar a professora.',h:'ontem 09:40'}]},
+  {id:2,com:'Secretaria',as:'Documentos',kid:'x',pai:'Mariana Lima',al:'Bernardo',tu:'3º ano A',st:'nova',resp:'',msgs:[{me:1,x:'Preciso de uma declaração de matrícula do Bernardo para o plano de saúde.',h:'hoje 07:55'}]},
+  {id:3,com:'Prof. Marina',as:'Pedagógico',kid:'x',pai:'Paulo Reis',al:'Caio',tu:'3º ano A',st:'nova',atr:1,resp:'Prof. Marina',msgs:[{me:1,x:'O Caio ficou com dúvida na tarefa de frações. Pode explicar de novo?',h:'anteontem 18:20'}]},
+  {id:4,com:'Coordenação',as:'Falta',kid:'x',pai:'Renata Alves',al:'Sofia',tu:'1º ano B',st:'res',resp:'Coord. Patrícia',msgs:[{me:1,x:'A Sofia está com febre e não vai hoje.',h:'hoje 06:40'},{me:0,x:'Melhoras para a Sofia! Falta registrada.',h:'hoje 07:10'}]}],
+ reun:[{id:1,t:'Reunião de pais – 3º ano A',q:dd(2),h:'19:00',l:'Auditório',pauta:['Planejamento de 2027','Passeio de fim de ano','Uniforme e material'],conf:null,sim:16,sug:[],ata:''},{id:2,t:'Reunião pedagógica',q:dd(5),h:'14:00',l:'Sala dos professores',pauta:['Resumos do 4º bimestre','Calendário de 2027'],conf:null,sim:7,sug:[],prof:1,ata:''}],
+ res:{ana:{lib:true,lido:false,b:'4º bimestre',ap:'Lê com fluência e já resolve problemas com frações. Está avançando bem em escrita.',pa:'Participativa, gosta de ajudar os colegas.',cv:'Convive bem com a turma e respeita as combinações.',cm:'Parabéns pelo bimestre, Ana! Vamos continuar estimulando a leitura em casa.'},pedro:{lib:false,b:'4º bimestre'}},
+ rascunhos:{}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const K=()=>kids.find(k=>k.id===S.kid);
+const ICO={rec:'<path d="M4 5h16v11H8l-4 4z"/>',ati:'<rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',mais:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',env:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',acp:'<path d="M3 12h4l3 8 4-16 3 8h4"/>',res:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',men:'<path d="M4 5h16v11H8l-4 4z"/>',con:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',reu:'<path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 7a3 3 0 1 1 0 .01M21 20v-2a4 4 0 0 0-3-3.8M16 3.2a4 4 0 0 1 0 7.6"/>'};
+const ROLES=[['fam','Família','Carla, mãe da Ana e do Pedro'],['prof','Professora','Prof. Marina · 3º ano A'],['dir','Direção','Avisos, demandas, contatos e reuniões']];
+const seesAviso=(a,k)=>a.para==='all'||a.para===k.t||a.para===k.id;
+const waLink=t=>'https://wa.me/?text='+encodeURIComponent(t);
+function toast(t,x){$('tst').innerHTML=`<div class="toast">${LOGO}<div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`;clearTimeout(toast.h);toast.h=setTimeout(()=>{$('tst').innerHTML=''},3200)}
+
+function head(){
+ const r=S.role;
+ let h=`<div class="hd ${r==='prof'?'prof':r==='dir'?'dir':''}"><div class="r1"><span class="lgw">${LOGO}</span><div><b>${r==='fam'?'Área da família':r==='prof'?'Área do professor':'Direção'}</b></div><button class="sw" data-a="sheet" data-v="ajuda" aria-label="Como usar" style="margin-left:auto;padding:6px 11px">?</button><button class="sw" data-a="trocar" style="margin-left:6px">Trocar ⇄</button></div>`;
+ if(r==='fam')h+=`<div class="who">${kids.map(k=>`<button class="${k.id===S.kid?'on':''}" data-a="kid" data-v="${k.id}"><span class="av">${k.n[0]}</span><span><b style="font-size:13px">${k.n}</b><small>${k.t}</small></span></button>`).join('')}</div>`;
+ if(r==='prof')h+=`<div class="who"><button class="on"><span class="av">M</span><span><b style="font-size:13px">Prof. Marina</b><small>3º ano A</small></span></button></div>`;
+ return h+'</div>';
+}
+function nav(items){return `<div class="nav">${items.map(([k,l,b])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}"><svg viewBox="0 0 24 24">${ICO[k]}</svg>${l}${b?`<span class="bd">${b}</span>`:''}</button>`).join('')}</div>`}
+const tg={g:['t-g','ESCOLA'],t:['t-t','TURMA'],i:['t-i','SÓ DO ALUNO']};
+function avisoCard(a,k){
+ const [c,l]=tg[a.tipo];const lab=a.tipo==='t'?'TURMA '+a.para.toUpperCase():a.tipo==='i'?'SÓ D'+(k.n==='Ana Luiza'?'A ANA':'O '+k.n.split(' ')[0].toUpperCase()):l;
+ let b='';
+ if(a.pede==='aut')b=a.aut?`<div class="b ok">✓ ${a.aut==='s'?'Autorizado':'Não autorizado'}</div>`:`<button class="b p" data-a="aut" data-v="${a.id}" data-s="s">Autorizo</button><button class="b" data-a="aut" data-v="${a.id}" data-s="n">Não autorizo</button>`;
+ else b=a.lido?`<div class="b ok">✓ Lido</div>`:`<button class="b p" data-a="li" data-v="${a.id}">Li</button>`;
+ return `<div class="card"><span class="tag ${c}">${lab}</span><h4>${esc(a.t)}</h4><p>${esc(a.x)}</p><div class="meta">${esc(a.de)}</div><div class="btns">${b}<button class="b" data-a="resp" data-v="${a.id}">Responder</button></div></div>`;
+}
+function famRec(){
+ const k=K(),L=S.avisos.filter(a=>seesAviso(a,k)).sort((a,b)=>b.d-a.d||b.id-a.id);
+ if(!L.length)return '<div class="empty">Nenhum recado ainda.</div>';
+ let h='',last=null;for(const a of L){if(a.d!==last){last=a.d;h+=`<div class="day">${a.d===0?'Hoje':a.d===-1?'Ontem':fd(dd(a.d))}</div>`}h+=avisoCard(a,k)}return h;
+}
+function famAti(){
+ const k=K(),L=S.ativ.filter(a=>a.para===k.t);
+ return L.length?L.map(a=>`<div class="card"><span class="tag ${a.v?'t-n':'t-t'}">${a.v?'VIDEOAULA':'ATIVIDADE'} · ENTREGA ${a.ent.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><h4>${esc(a.t)}</h4><div class="meta" style="margin-top:0">${esc(a.m)}</div>${a.v?`<div class="vid" data-a="play"><div class="bd2">Frações<span>½ + ¼ = ¾</span></div>${S.vid?'':'<div class="pl"></div>'}<div class="bar"><i style="width:${S.vid}%"></i></div></div>`:`<p style="margin-top:6px">${esc(a.x||'')}</p>`}<div class="btns">${a.feito?'<div class="b ok">✓ Feito</div>':`<button class="b p" data-a="feito" data-v="${a.id}">Marcar como feito</button>`}</div></div>`).join(''):'<div class="empty">Nenhuma atividade para esta turma.</div>';
+}
+function famCal(){
+ const y=today.getFullYear(),m=today.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+ const ev={};S.reun.filter(r=>!r.prof).forEach(r=>{if(r.q.getMonth()===m)ev[r.q.getDate()]='e'});S.ativ.forEach(a=>{if(a.ent.getMonth()===m)ev[a.ent.getDate()]=ev[a.ent.getDate()]||'e2'});if(m===11)ev[25]='x';
+ let c=['D','S','T','Q','Q','S','S'].map(d=>`<i class="h">${d}</i>`).join('');for(let i=0;i<first;i++)c+='<i class="o"></i>';for(let d=1;d<=n;d++)c+=`<i class="${ev[d]||''}">${d}</i>`;
+ return `<div class="day">${today.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><div class="card"><div class="cal">${c}</div></div><div class="card">${S.reun.filter(r=>!r.prof).map(r=>`<p><b style="color:var(--m)">● ${r.q.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</b> ${esc(r.t)}</p>`).join('')}${S.ativ.filter(a=>a.para===K().t).map(a=>`<p style="margin-top:4px"><b style="color:#C2185B">● ${a.ent.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</b> Entrega: ${esc(a.t)}</p>`).join('')}${m===11?'<p style="margin-top:4px"><b style="color:#B91C1C">● 25/12</b> Natal – sem aula</p>':''}</div>`;
+}
+function famMais(){
+ return `<div class="sec">Mais</div><div class="tile">
+ <button data-a="sheet" data-v="falar"><b>Falar com a escola</b><small>Direção, coordenação ou secretaria</small></button>
+ <button data-a="sheet" data-v="reun"><b>Reuniões</b><small>Pauta e confirmação de presença</small></button>
+ <button data-a="sheet" data-v="resumo"><b>Resumo bimestral</b><small>Acompanhamento de ${esc(K().n.split(' ')[0])}</small></button>
+ <button data-a="sheet" data-v="dados"><b>Meus dados</b><small>Telefone e quem busca</small></button></div>`;
+}
+const AS=[['Saída antecipada','Coordenação'],['Falta','Coordenação'],['Documentos','Secretaria'],['Pedagógico','Prof. Marina'],['Financeiro','Secretaria'],['Outro assunto','Direção']];
+const STL={nova:['t-t','Nova'],and:['t-n','Em andamento'],res:['t-i','Resolvida']};
+function falar(){
+ const k=K(),cv=S.conv.filter(c=>c.kid===k.id),as=S.as||'Saída antecipada',para=AS.find(a=>a[0]===as)[1];
+ return `<h3>Falar com a escola</h3><p class="meta" style="margin:0 0 8px">Sua mensagem já vai com o nome de ${esc(k.n)} e a turma ${esc(k.t)}.</p>
+ ${cv.map(c=>`<div class="card"><span class="tag ${STL[c.st][0]}">${STL[c.st][1].toUpperCase()}</span> <b style="color:var(--m)">${esc(c.as)} · ${esc(c.com)}</b>${c.msgs.map(m=>`<div class="msg ${m.me?'me':'th'}">${esc(m.x)}<small>${m.h}${m.me?(m.lida?' · lida':' · enviada'):''}</small></div>`).join('')}</div>`).join('')}
+ <form class="f card" id="ff"><label>Assunto</label><div class="chips">${AS.map(a=>`<button type="button" class="chip ${as===a[0]?'on':''}" data-a="as" data-v="${a[0]}">${a[0]}</button>`).join('')}</div><p class="meta">Vai para: <b>${para}</b> · atendimento das 7h às 17h</p><label for="fm">Mensagem</label><textarea id="fm" placeholder="Escreva aqui…"></textarea><div class="btns"><button class="b p">Enviar</button></div></form>`;
+}
+function reun(isProf){
+ const L=S.reun.filter(r=>isProf?true:!r.prof);
+ return `<h3>Reuniões</h3>${L.map(r=>`<div class="card"><span class="tag ${r.prof?'t-n':'t-g'}">${r.prof?'PROFESSORES':'PAIS'}</span><h4>${esc(r.t)}</h4><div class="meta" style="margin-top:0">${fd(r.q)} · ${r.h} · ${esc(r.l)}</div><p style="margin-top:8px"><b>Pauta</b></p><ol style="margin:4px 0 0;padding-left:20px;font-size:13.5px">${r.pauta.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>${r.sug.length?`<p class="meta">Sugestões enviadas: ${r.sug.map(esc).join('; ')}</p>`:''}<div class="btns">${r.conf?`<div class="b ok">✓ ${r.conf==='s'?'Presença confirmada':'Não poderei ir'}</div>`:`<button class="b p" data-a="conf" data-v="${r.id}" data-s="s">Vou participar</button><button class="b" data-a="conf" data-v="${r.id}" data-s="n">Não poderei</button>`}</div>
+ ${isProf?'':`<form class="f" data-sug="${r.id}"><label for="sg${r.id}">Sugerir assunto para a pauta</label><div class="row"><input id="sg${r.id}" placeholder="Ex.: horário de saída"><button class="b" style="flex:none">Enviar</button></div></form>`}</div>`).join('')}`;
+}
+function resumo(){
+ const k=K(),r=S.res[k.id];
+ if(!r.lib)return `<h3>Resumo bimestral</h3><div class="card"><p>O resumo do ${r.b} de ${esc(k.n)} ainda está sendo preparado pela professora. Você será avisado quando for liberado.</p></div>`;
+ return `<h3>Resumo bimestral</h3><div class="card"><span class="tag t-g">${r.b.toUpperCase()}</span><h4>${esc(k.n)} · ${k.t}</h4>
+ <p style="margin-top:8px"><b>Aprendizagem</b><br>${esc(r.ap)}</p><p style="margin-top:8px"><b>Participação</b><br>${esc(r.pa)}</p><p style="margin-top:8px"><b>Convivência</b><br>${esc(r.cv)}</p><p style="margin-top:8px"><b>Comentário da professora</b><br>${esc(r.cm)}</p>
+ <div class="btns">${r.lido?'<div class="b ok">✓ Lido</div>':'<button class="b p" data-a="resli">Li o resumo</button>'}<button class="b" data-a="pdf">Baixar PDF</button></div><div class="btns"><button class="b" data-a="sheet" data-v="falar">Pedir conversa com a professora</button></div></div>
+ <div class="card"><b>Bimestres anteriores</b><div class="lst" style="margin-top:6px"><div><span>3º bimestre</span><span class="y">disponível</span></div><div><span>2º bimestre</span><span class="y">disponível</span></div><div><span>1º bimestre</span><span class="y">disponível</span></div></div></div>`;
+}
+function dados(){const k=K();return `<h3>Meus dados</h3><form class="f card" id="df"><label for="dt">Telefone</label><input id="dt" value="${k.tel}" inputmode="tel"><label for="db">Quem pode buscar ${esc(k.n.split(' ')[0])}</label><input id="db" value="${esc(k.busca)}"><div class="btns"><button class="b p">Salvar</button></div><p class="meta">A secretaria confere antes de atualizar.</p></form>`}
+
+function ajuda(){
+ const G=[['Família','fam',[['Recados','Toque em “Li” no aviso da reunião e em “Autorizo” no passeio. Veja as etiquetas: ESCOLA, TURMA e SÓ DA ANA.'],['Dois filhos','No alto, toque em Pedro Henrique para ver os recados da outra turma.'],['Atividades','Toque na videoaula para assistir e depois em “Marcar como feito”.'],['Calendário','Veja reuniões, entregas e feriados do mês.'],['Mais','Falar com a escola (escolha o assunto), Reuniões (confirme presença e sugira pauta) e Resumo bimestral.']]],
+ ['Professora','prof',[['Enviar','Escolha a turma ou só a Ana, escreva e envie. Peça leitura ou autorização.'],['Acompanhar','Veja quantas famílias leram e use “Enviar também no WhatsApp”.'],['Resumos','Preencha o resumo bimestral da Ana e mande para a coordenação.'],['Reuniões','Veja a pauta da reunião pedagógica.']]],
+ ['Direção','dir',[['Avisos','Mande um aviso para a escola toda.'],['Demandas','Filtre por Novas, Atrasadas ou assunto. Assuma, encaminhe, use uma resposta pronta e marque como resolvida.'],['Contatos','Busque um aluno ou responsável e toque em Ligar ou WhatsApp.'],['Reuniões','Crie uma reunião com pauta e libere os resumos bimestrais.']]]];
+ return `<h3>Como usar a demonstração</h3><p class="meta" style="margin:0 0 10px">Tudo aqui é exemplo e nada é enviado de verdade. O que um perfil faz aparece na hora para o outro.</p>
+ <div class="card"><b style="color:var(--m)">Teste rápido de 1 minuto</b><ol style="margin:6px 0 0;padding-left:20px;font-size:13.5px"><li>Entre como <b>Professora</b> e envie o recado pronto.</li><li>Toque em <b>Trocar</b> até chegar em <b>Família</b>: o recado está lá. Toque em “Li”.</li><li>Em <b>Mais → Falar com a escola</b>, mande uma mensagem.</li><li>Troque para <b>Direção</b> e abra <b>Demandas</b>: a mensagem chegou para resolver.</li></ol></div>
+ ${G.map(([t,r,it])=>`<div class="card"><div class="row" style="justify-content:space-between"><b style="color:var(--m);font-size:16px">${t}</b><button class="b p" style="flex:none;min-width:0;padding:7px 12px" data-a="ir" data-v="${r}">Entrar</button></div><div class="lst" style="margin-top:6px">${it.map(([a,b])=>`<div style="display:block"><b>${a}</b><br><span class="meta" style="font-size:13px">${b}</span></div>`).join('')}</div></div>`).join('')}
+ <p class="meta">Para trocar de perfil a qualquer momento, use o botão <b>Trocar</b> no alto. Para ver estas instruções de novo, toque em <b>?</b>.</p>`;
+}
+function profEnv(){
+ const d=S.rascunhos;d.para=d.para||'3º ano A';d.pede=d.pede||'li';
+ return `<div class="sec">Novo recado</div><form class="f card" id="pf"><label>Enviar para</label><div class="chips"><button type="button" class="chip ${d.para==='3º ano A'?'on':''}" data-a="pp" data-v="3º ano A">Turma 3º ano A</button><button type="button" class="chip ${d.para==='ana'?'on':''}" data-a="pp" data-v="ana">Só a Ana Luiza</button></div>
+ <label for="pt">Título</label><input id="pt" value="${esc(d.t||'Lembrete: dia do brinquedo')}"><label for="px">Mensagem</label><textarea id="px">${esc(d.x||'Amanhã cada aluno pode trazer um brinquedo de casa.')}</textarea>
+ <label>Pedir</label><div class="chips"><button type="button" class="chip ${d.pede==='li'?'on':''}" data-a="pd" data-v="li">Confirmação de leitura</button><button type="button" class="chip ${d.pede==='aut'?'on':''}" data-a="pd" data-v="aut">Autorização</button></div>
+ <div class="btns"><button class="b p">Enviar ${d.para==='ana'?'para a família da Ana':'para 24 famílias'}</button></div></form>
+ <div class="sec">Atividade ou videoaula</div><form class="f card" id="af"><label for="at">Título</label><input id="at" value="Tabuada do 7"><label for="al">Link (YouTube, PDF ou site)</label><input id="al" value="https://youtu.be/exemplo"><div class="btns"><button class="b p">Enviar para a turma</button></div></form>`;
+}
+function acomp(list){
+ return list.map(a=>{const tot=a.para==='all'?48:a.para.length>4?24:1,li=Math.min(tot,a.lidos+(a.lido?1:0)),pc=li/tot;
+ const wa=`Colégio Conquista – ${a.t}: ${a.x} Veja no app: https://app.colegioconquista.exemplo`;
+ return `<div class="card"><span class="tag ${tg[a.tipo][0]}">${a.tipo==='g'?'ESCOLA':a.tipo==='t'?'TURMA '+a.para.toUpperCase():'SÓ DA ANA'}</span><h4>${esc(a.t)}</h4><div class="row" style="margin-top:8px"><div class="ring" style="background:conic-gradient(var(--m2) ${pc*360}deg,#EEE2E8 0)"><span>${li}/${tot}</span></div><div><b>${li} ${tot>1?'famílias leram':'família leu'}</b>${a.pede==='aut'?`<div class="meta" style="margin:0">${(a.auts||0)+(a.aut==='s'?1:0)} autorizaram</div>`:''}<div class="meta" style="margin:0">${tot-li} ainda não abriram</div></div></div>${a.tipo!=='g'&&tot>1?`<div class="lst" style="margin-top:8px">${turma3A.slice(0,5).map((n,i)=>{const ok=n==='Ana Luiza'?a.lido||a.aut:i<4;return `<div><span>${n}</span><span class="${ok?'y':'n'}">${ok?'✓ Leu':'—'}</span></div>`}).join('')}</div>`:''}<div class="btns"><a class="b wa" href="${waLink(wa)}" target="_blank" rel="noopener">Enviar também no WhatsApp</a></div></div>`}).join('');
+}
+function profRes(){
+ const r=S.res.ana;
+ return `<div class="sec">Resumo bimestral</div><div class="card"><b>4º bimestre · 3º ano A</b><div class="lst" style="margin-top:6px">${turma3A.slice(0,6).map((n,i)=>`<div><span>${n}</span><span class="${i<3?'y':'n'}">${i<3?'✓ preenchido':'a preencher'}</span></div>`).join('')}</div></div>
+ <form class="f card" id="rf"><b>Ana Luiza</b><label for="ra">Aprendizagem</label><textarea id="ra">${esc(r.ap)}</textarea><label for="rp">Participação</label><input id="rp" value="${esc(r.pa)}"><label for="rc">Convivência</label><input id="rc" value="${esc(r.cv)}"><label for="rm">Comentário</label><textarea id="rm">${esc(r.cm)}</textarea><div class="btns"><button class="b p">Salvar e mandar para a coordenação</button></div></form>`;
+}
+function dirIni(){
+ const nl=S.conv.reduce((s,c)=>s+c.msgs.filter(m=>m.me&&!m.lida).length,0);
+ return `<div class="sec">Aviso para a escola toda</div><form class="f card" id="gf"><label for="gt">Título</label><input id="gt" value="Recesso de fim de ano"><label for="gx">Mensagem</label><textarea id="gx">As aulas terminam dia 19/12 e voltam em 02/02. Boas festas a todas as famílias!</textarea><div class="btns"><button class="b p">Enviar para todas as famílias</button></div></form>
+ <div class="sec">Acompanhamento</div>${acomp(S.avisos.filter(a=>a.tipo==='g').slice(0,2))}`;
+}
+const PRONTAS=['Anotado, a professora foi avisada.','Está pronto na secretaria, pode retirar.','Vamos verificar e retornamos ainda hoje.'];
+function dirMen(){
+ const fs=S.fs||'abertas',fa=S.fa||'Todos';
+ const ok=c=>(fs==='abertas'?c.st!=='res':fs==='atr'?c.atr&&c.st!=='res':c.st===fs)&&(fa==='Todos'||c.as===fa);
+ const L=S.conv.filter(ok),cnt=f=>S.conv.filter(c=>f==='abertas'?c.st!=='res':f==='atr'?c.atr&&c.st!=='res':c.st===f).length;
+ return `<div class="sec">Demandas das famílias</div>
+ <div class="row" style="gap:6px;flex-wrap:wrap;margin:4px 2px 6px">${[['abertas','Abertas'],['nova','Novas'],['and','Em andamento'],['atr','Atrasadas'],['res','Resolvidas']].map(([k,l])=>`<button class="chip ${fs===k?'on':''}" data-a="fs" data-v="${k}">${l} (${cnt(k)})</button>`).join('')}</div>
+ <div class="f" style="margin:0 2px 8px"><select id="fa" aria-label="Assunto"><option>Todos</option>${AS.map(a=>`<option ${fa===a[0]?'selected':''}>${a[0]}</option>`).join('')}</select></div>
+ ${L.length?L.map(c=>`<div class="card"><span class="tag ${STL[c.st][0]}">${STL[c.st][1].toUpperCase()}</span>${c.atr&&c.st!=='res'?' <span class="tag" style="background:#FEE2E2;color:#B91C1C">ATRASADA</span>':''} <span class="tag t-g">${esc(c.as.toUpperCase())}</span>
+ <h4>${esc(c.pai)} · ${esc(c.al)} (${esc(c.tu)})</h4><div class="meta" style="margin:0">Setor: ${esc(c.com)} · Responsável: ${c.resp?esc(c.resp):'<b>ninguém ainda</b>'}</div>
+ ${c.msgs.map(m=>`<div class="msg ${m.me?'th':'me'}">${esc(m.x)}<small>${m.h}</small></div>`).join('')}
+ ${c.st==='res'?'':`<div class="btns">${c.resp?'':`<button class="b" data-a="assumir" data-v="${c.id}">Assumir</button>`}<button class="b" data-a="encam" data-v="${c.id}">Encaminhar à professora</button><button class="b ok" data-a="resolver" data-v="${c.id}">Marcar resolvida</button></div>
+ <div class="chips" style="margin-top:8px">${PRONTAS.map((t,i)=>`<button type="button" class="chip" data-a="pronta" data-v="${c.id}" data-i="${i}">${t}</button>`).join('')}</div>
+ <form class="f" data-rep="${c.id}"><div class="row"><input id="rp${c.id}" placeholder="Responder…"><button class="b p" style="flex:none">Enviar</button></div></form>`}</div>`).join(''):'<div class="empty">Nenhuma demanda neste filtro.</div>'}
+ <div class="card"><b>Resumo da semana</b><div class="lst" style="margin-top:6px"><div><span>Chegaram</span><b>${S.conv.length+14}</b></div><div><span>Resolvidas</span><b>${cnt('res')+11}</b></div><div><span>Assunto mais comum</span><b>Saída antecipada</b></div></div></div>`;
+}
+function dirCon(){
+ const q=(S.busca||'').toLowerCase();
+ return `<div class="sec">Contatos dos pais</div><div class="f"><input id="bq" placeholder="Buscar aluno ou responsável" value="${esc(S.busca||'')}"></div>${contatos.filter(c=>c.join(' ').toLowerCase().includes(q)).map(([a,t,r,f])=>`<div class="card"><h4 style="margin-top:0">${a} <span class="meta">· ${t}</span></h4><p>${r} · ${f}</p><div class="btns"><a class="b" href="tel:${f.replace(/\D/g,'')}">Ligar</a><a class="b wa" href="https://wa.me/55${f.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join('')||'<div class="empty">Ninguém encontrado.</div>'}<p class="meta">Números de exemplo.</p>`;
+}
+function dirReu(){
+ return `<div class="sec">Nova reunião</div><form class="f card" id="nf"><label for="nt">Título</label><input id="nt" value="Reunião de pais – 1º ano B"><label for="nd">Data e hora</label><input id="nd" value="Quinta, 19:00"><label for="np">Pauta (um item por linha)</label><textarea id="np">Adaptação ao 1º ano
+Festa de encerramento</textarea><div class="btns"><button class="b p">Convidar famílias</button></div></form>
+ <div class="sec">Agendadas</div>${S.reun.map(r=>`<div class="card"><span class="tag ${r.prof?'t-n':'t-g'}">${r.prof?'PROFESSORES':'PAIS'}</span><h4>${esc(r.t)}</h4><div class="meta" style="margin-top:0">${typeof r.q==='string'?esc(r.q):fd(r.q)} · ${esc(r.h)}</div><p style="margin-top:6px"><b>${r.sim+(r.conf==='s'?1:0)}</b> confirmaram presença${r.sug.length?` · ${r.sug.length} sugestão(ões) de pauta`:''}</p>${r.sug.length?`<p class="meta">${r.sug.map(esc).join('; ')}</p>`:''}</div>`).join('')}
+ <div class="sec">Resumos bimestrais</div><div class="card"><p><b>3º ano A</b> · 3 de 24 preenchidos</p><div class="btns"><button class="b p" data-a="libera">Revisar e liberar para as famílias</button></div></div>`;
+}
+
+function draw(){
+ const r=S.role;let h=head()+'<div class="body" id="bd">';
+ const k=K(),nr=S.avisos.filter(a=>seesAviso(a,k)&&!a.lido&&!a.aut).length;
+ if(r==='fam'){h+=S.tab==='rec'?famRec():S.tab==='ati'?famAti():S.tab==='cal'?famCal():famMais();h+='</div>'+nav([['rec','Recados',nr],['ati','Atividades'],['cal','Calendário'],['mais','Mais']])}
+ if(r==='prof'){h+=S.tab==='env'?profEnv():S.tab==='acp'?'<div class="sec">Meus recados</div>'+acomp(S.avisos.filter(a=>a.de==='Prof. Marina')):S.tab==='res'?profRes():reun(true);h+='</div>'+nav([['env','Enviar'],['acp','Acompanhar'],['res','Resumos'],['reu','Reuniões']])}
+ if(r==='dir'){const nm=S.conv.filter(c=>c.st==='nova').length;h+=S.tab==='rec'?dirIni():S.tab==='men'?dirMen():S.tab==='con'?dirCon():dirReu();h+='</div>'+nav([['rec','Avisos'],['men','Demandas',nm],['con','Contatos'],['reu','Reuniões']])}
+ if(S.sheet){const f={falar,reun:()=>reun(false),resumo,dados,ajuda}[S.sheet];h+=`<div class="sheet" data-a="close"><div data-stop="1"><button class="back" data-a="close">← Voltar</button>${f()}</div></div>`}
+ const bd=$('bd'),sc=bd?bd.scrollTop:0,same=draw.k===r+S.tab+S.kid;
+ $('app').innerHTML=h;if(same&&$('bd'))$('bd').scrollTop=sc;draw.k=r+S.tab+S.kid;
+ $('roles').innerHTML=ROLES.map(([k,t,d])=>`<button class="${S.role===k?'on':''}" data-a="role" data-v="${k}"><span><b>${t}</b><small>${d}</small></span></button>`).join('');
+}
+const first={fam:'rec',prof:'env',dir:'rec'};
+function setRole(v){S.role=v;S.tab=first[v];S.sheet=null;draw()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');if(!t)return;
+ if(t.dataset.a==='close'&&e.target.closest('[data-stop]')&&!e.target.closest('.back'))return;
+ const a=t.dataset.a,v=t.dataset.v;
+ if(a==='role')return setRole(v);
+ if(a==='trocar')return setRole(S.role==='fam'?'prof':S.role==='prof'?'dir':'fam');
+ if(a==='kid'){S.kid=v;S.vid=0;return draw()}
+ if(a==='tab'){S.tab=v;return draw()}
+ if(a==='sheet'){S.sheet=v;return draw()}
+ if(a==='close'){const w=S.sheet==='ajuda'&&!S.vt;S.sheet=null;draw();if(w){S.vt=1;setTimeout(()=>{if(S.role==='fam')toast('Colégio Conquista · agora','Novo aviso: Reunião de pais – sexta, 19h')},600)}return}
+ if(a==='li'){S.avisos.find(x=>x.id==v).lido=true;return draw()}
+ if(a==='aut'){const x=S.avisos.find(x=>x.id==v);x.aut=t.dataset.s;x.lido=true;return draw()}
+ if(a==='resp'){S.sheet='falar';return draw()}
+ if(a==='feito'){S.ativ.find(x=>x.id==v).feito=true;return draw()}
+ if(a==='play'){if(play.h)return;play.h=setInterval(()=>{S.vid=Math.min(100,S.vid+4);draw();if(S.vid>=100){clearInterval(play.h);play.h=0}},250);return}
+ if(a==='ir'){setRole(v);return}
+ if(a==='as'){S.as=v;return draw()}
+ if(a==='fs'){S.fs=v;return draw()}
+ if(a==='assumir'){const c=S.conv.find(x=>x.id==v);c.resp='Coord. Patrícia';c.st='and';return draw()}
+ if(a==='encam'){const c=S.conv.find(x=>x.id==v);c.resp='Prof. Marina';c.com='Prof. Marina';c.st='and';draw();return toast('Encaminhada','A Prof. Marina recebeu a demanda.')}
+ if(a==='resolver'){const c=S.conv.find(x=>x.id==v);c.st='res';c.atr=0;draw();return toast('Demanda resolvida','A família foi avisada.')}
+ if(a==='pronta'){const i=$('rp'+v);if(i){i.value=PRONTAS[t.dataset.i];i.focus()}return}
+ if(a==='conf'){S.reun.find(x=>x.id==v).conf=t.dataset.s;return draw()}
+ if(a==='resli'){S.res[S.kid].lido=true;return draw()}
+ if(a==='pdf')return toast('PDF do resumo','No app de verdade o PDF com o logo é baixado aqui.');
+ if(a==='pp'){S.rascunhos.para=v;return draw()}
+ if(a==='pd'){S.rascunhos.pede=v;return draw()}
+ if(a==='libera'){S.res.pedro.lib=true;S.res.pedro.ap='Reconhece as letras e escreve o próprio nome.';S.res.pedro.pa='Curioso e participativo nas rodas de conversa.';S.res.pedro.cv='Está fazendo amizades com facilidade.';S.res.pedro.cm='Ótimo começo de ano, Pedro!';S.res.pedro.lido=false;return toast('Resumos liberados','As famílias receberam o aviso no celular.')}
+});
+function play(){}
+document.addEventListener('change',e=>{if(e.target.id==='fa'){S.fa=e.target.value;draw()}});
+document.addEventListener('input',e=>{if(e.target.id==='pt')S.rascunhos.t=e.target.value;if(e.target.id==='px')S.rascunhos.x=e.target.value;if(e.target.id==='bq'){S.busca=e.target.value;const p=e.target.selectionStart;draw();const b=$('bq');b.focus();b.setSelectionRange(p,p)}});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target,id=f.id;
+ if(id==='ff'){const x=$('fm').value.trim();if(!x)return;const as=S.as||'Saída antecipada',com=AS.find(a=>a[0]===as)[1],k=K();S.conv.push({id:Date.now(),com,as,kid:k.id,pai:'Carla Souza',al:k.n,tu:k.t,st:'nova',resp:com.startsWith('Prof')?com:'',msgs:[{me:1,x,h:'agora'}]});draw();return toast('Mensagem enviada',`Foi para ${com}. Você será avisado quando responderem.`)}
+ if(id==='df'){S.sheet=null;draw();return toast('Dados enviados','A secretaria vai conferir e atualizar.')}
+ if(f.dataset.sug){const r=S.reun.find(x=>x.id==f.dataset.sug),i=$('sg'+r.id);if(i.value.trim()){r.sug.push(i.value.trim());draw();toast('Sugestão enviada','A coordenação vai ver antes da reunião.')}return}
+ if(id==='pf'){const d=S.rascunhos;d.t=d.x=undefined;S.avisos.unshift({id:Date.now(),tipo:d.para==='ana'?'i':'t',de:'Prof. Marina',t:$('pt').value,x:$('px').value,d:0,lido:false,aut:null,pede:d.pede,para:d.para,lidos:0,auts:0});S.tab='acp';draw();return toast('Recado enviado',d.para==='ana'?'A família da Ana recebeu no celular.':'24 famílias receberam no celular.')}
+ if(id==='af'){S.ativ.unshift({id:Date.now(),t:$('at').value,m:'Matemática · Prof. Marina',v:0,ent:dd(2),feito:false,para:'3º ano A',x:'Link: '+$('al').value});draw();return toast('Atividade enviada','Aparece na aba Atividades das famílias do 3º ano A.')}
+ if(id==='rf'){Object.assign(S.res.ana,{ap:$('ra').value,pa:$('rp').value,cv:$('rc').value,cm:$('rm').value,lido:false});return toast('Resumo salvo','Foi para a coordenação revisar.')}
+ if(id==='gf'){S.avisos.unshift({id:Date.now(),tipo:'g',de:'Direção',t:$('gt').value,x:$('gx').value,d:0,lido:false,pede:'li',para:'all',lidos:0});draw();return toast('Aviso enviado','Todas as famílias receberam no celular.')}
+ if(f.dataset.rep!=null){const c=S.conv.find(x=>x.id==f.dataset.rep),i=$('rp'+c.id);if(!i.value.trim())return;c.msgs.forEach(m=>m.lida=true);c.msgs.push({me:0,x:i.value.trim(),h:'agora'});if(c.st==='nova')c.st='and';if(!c.resp)c.resp='Coord. Patrícia';c.atr=0;draw();return toast('Resposta enviada','A família recebe com notificação.')}
+ if(id==='nf'){S.reun.unshift({id:Date.now(),t:$('nt').value,q:$('nd').value,h:'',l:'',pauta:$('np').value.split('\n').filter(Boolean),conf:null,sim:0,sug:[]});draw();return toast('Convite enviado','As famílias receberam a pauta e podem confirmar presença.')}
+});
+draw();
+
+}
+</script>
+</body></html>
